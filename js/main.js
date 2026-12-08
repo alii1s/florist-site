@@ -102,7 +102,7 @@
     };
     resize(); addEventListener('resize', resize);
     addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-    const maxAmbient = () => (W < 700 ? 8 : 18);
+    const maxAmbient = () => (W < 700 || !finePointer ? 0 : 14);
     const make = (x, y, burst) => ({
       x, y, s: 6 + Math.random() * 9,
       vx: burst ? (Math.random() - 0.5) * 11 : (Math.random() - 0.3) * 0.5,
@@ -139,10 +139,13 @@
         draw(p);
         return p.y < H + 30 && p.x > -60 && p.x < W + 60 && !(p.burst && p.age > 150);
       });
-      if (list.length || heroVisible) requestAnimationFrame(frame); else running = false;
+      if (list.length || (heroVisible && maxAmbient())) requestAnimationFrame(frame); else { running = false; ctx.clearRect(0, 0, W, H); }
     }
     function start() { if (!running && !reduce && !document.hidden) { running = true; requestAnimationFrame(frame); } }
-    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; if (heroVisible) start(); }, { threshold: 0.15 }).observe(hero);
+    new IntersectionObserver(([e]) => {
+      heroVisible = e.isIntersecting;
+      if (heroVisible) start(); else list = list.filter((p) => p.burst);
+    }, { threshold: 0.15 }).observe(hero);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
     return {
       start,
@@ -194,13 +197,21 @@
     });
   }
   const revealEls = $$('[data-reveal]');
-  const show = (el) => { el.classList.add('is-visible'); if (el.classList.contains('stats')) countUp(el); };
+  const show = (el) => {
+    const pending = $$('img', el).filter((i) => !i.complete);
+    const go = () => { el.classList.add('is-visible'); if (el.classList.contains('stats')) countUp(el); };
+    if (!pending.length) return go();
+    pending.forEach((i) => { i.loading = 'eager'; });
+    let done = false; const once = () => { if (!done) { done = true; go(); } };
+    Promise.all(pending.map((i) => new Promise((res) => { i.addEventListener('load', res, { once: true }); i.addEventListener('error', res, { once: true }); }))).then(once);
+    setTimeout(once, 2500);
+  };
   if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) { show(entry.target); io.unobserve(entry.target); }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px -4% 0px' });
     revealEls.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach(show);
@@ -220,68 +231,34 @@
   const darkRooms = $$('.dark').filter((el) => !el.classList.contains('menu'));
   let ticking = false;
 
+  let litCount = -1;
   function onScroll() {
-    const y = scrollY, vh = innerHeight;
-    progress.style.transform = `scaleX(${clamp(y / (root.scrollHeight - vh), 0, 1)})`;
-
-    // навигация тёмная поверх кремовых комнат
-    const probe = 30;
-    const overDark = darkRooms.some((el) => { const r = el.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; });
-    root.classList.toggle('nav-light', !overDark);
-
-    // манифест: слова загораются по мере чтения
-    const mr = manifesto.getBoundingClientRect();
-    const mp = clamp((vh * 0.85 - mr.top) / (mr.height + vh * 0.3), 0, 1);
-    const lit = Math.round(mp * mw.length);
-    mw.forEach((w, i) => w.classList.toggle('lit', reduce || i < lit));
-
-    // линия опыта прорисовывается
-    const tr = timeline.getBoundingClientRect();
-    timeline.style.setProperty('--p', reduce ? 1 : clamp((vh * 0.8 - tr.top) / tr.height, 0, 1).toFixed(3));
-
-    if (!reduce) {
-      const rect = checkerBox.getBoundingClientRect();
-      const p = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
-      checkerTrack.style.transform = `translate3d(${(p * 48).toFixed(2)}px, 0, 0)`;
-
-      if (innerWidth > 700) {
-        const ar = aboutParallax.getBoundingClientRect();
-        if (ar.top < vh && ar.bottom > 0) aboutImg.style.setProperty('--py', `${clamp((ar.top + ar.height / 2 - vh / 2) * -0.06, -38, 38).toFixed(1)}px`);
-      }
-      if (y < hero.offsetHeight) heroImg.style.setProperty('--py', `${(y * 0.25).toFixed(1)}px`);
-    }
     ticking = false;
+    const y = scrollY, vh = innerHeight, wide = innerWidth > 700;
+    // сначала все замеры…
+    const maxScroll = root.scrollHeight - vh;
+    const overDark = darkRooms.some((el) => { const r = el.getBoundingClientRect(); return r.top <= 30 && r.bottom >= 30; });
+    const mr = manifesto.getBoundingClientRect();
+    const tr = timeline.getBoundingClientRect();
+    const cr = checkerBox.getBoundingClientRect();
+    const ar = wide ? aboutParallax.getBoundingClientRect() : null;
+    const heroH = hero.offsetHeight;
+    // …потом все записи
+    progress.style.transform = `scaleX(${clamp(y / maxScroll, 0, 1)})`;
+    root.classList.toggle('nav-light', !overDark);
+    if (mr.bottom > -vh && mr.top < vh * 2) {
+      const lit = reduce ? mw.length : Math.round(clamp((vh * 0.85 - mr.top) / (mr.height + vh * 0.3), 0, 1) * mw.length);
+      if (lit !== litCount) { litCount = lit; mw.forEach((w, i) => w.classList.toggle('lit', i < lit)); }
+    }
+    if (tr.bottom > -vh && tr.top < vh * 2) timeline.style.setProperty('--p', reduce ? 1 : clamp((vh * 0.8 - tr.top) / tr.height, 0, 1).toFixed(3));
+    if (reduce) return;
+    if (cr.bottom > 0 && cr.top < vh) checkerTrack.style.transform = `translate3d(${(clamp((vh - cr.top) / (vh + cr.height), 0, 1) * 48).toFixed(2)}px, 0, 0)`;
+    if (ar && ar.top < vh && ar.bottom > 0) aboutImg.style.transform = `scale(1.06) translate3d(0, ${clamp((ar.top + ar.height / 2 - vh / 2) * -0.06, -38, 38).toFixed(1)}px, 0)`;
+    if (wide && y < heroH) heroImg.style.setProperty('--py', `${(y * 0.25).toFixed(1)}px`);
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
-
-  /* ============================================================
-     Курсор
-     ============================================================ */
-  if (finePointer && !reduce) {
-    root.classList.add('has-cursor');
-    const cur = $('#cursor'), label = $('.cursor-label', cur);
-    let tx = 0, ty = 0, cx = 0, cy = 0, shown = false;
-    addEventListener('mousemove', (e) => {
-      tx = e.clientX; ty = e.clientY;
-      if (!shown) { shown = true; cx = tx; cy = ty; cur.classList.add('is-on'); }
-    }, { passive: true });
-    document.addEventListener('mouseleave', () => { shown = false; cur.classList.remove('is-on'); });
-    (function loop() {
-      cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
-      cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      requestAnimationFrame(loop);
-    })();
-    document.addEventListener('mouseover', (e) => {
-      const big = e.target.closest('[data-cursor]');
-      const lnk = e.target.closest('a, button');
-      cur.classList.toggle('is-view', !!big);
-      cur.classList.toggle('is-link', !big && !!lnk);
-      if (big) label.textContent = big.dataset.cursor;
-    });
-  }
-
   /* ============================================================
      Слои поверх страницы: меню, архив, лайтбокс
      ============================================================ */
