@@ -28,16 +28,17 @@
   "url": "https://mitrice.ru/",
   "image": "https://mitrice.ru/img/hero.webp",
   "telephone": "+79114728885",
-  "sameAs": ["https://t.me/iamalllice"],
+  "email": "work.lisa@mail.ru",
+  "sameAs": ["https://t.me/iamalllice", "https://www.instagram.com/_a_alisa/"],
   "alumniOf": { "@type": "EducationalOrganization", "name": "Terra School" }
 }
 </script>
 
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="fonts/CormorantGaramond-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero.webp" as="image">
-<link rel="stylesheet" href="css/fonts.css?v=3">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-m.webp 1080w, img/hero.webp 2000w" imagesizes="max(100vw, 70vh)">
+<link rel="stylesheet" href="css/fonts.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -79,14 +80,14 @@
 <!-- HERO -->
 <header class="hero dark" id="top">
   <div class="hero-bg">
-    <img src="img/hero.webp" width="1536" height="2048" id="heroImg" fetchpriority="high"
-         alt="Алиса Дмитриева в чёрной кожаной куртке с нежным букетом у тёмной стены">
+    <img src="img/hero.webp" srcset="img/hero-m.webp 1080w, img/hero.webp 2000w" sizes="max(100vw, 70vh)"
+         width="2000" height="2667" id="heroImg" fetchpriority="high"
+         alt="Алиса Дмитриева с большим букетом из бордовых хризантем и белой эустомы">
     <div class="hero-scrim"></div>
   </div>
 
   <div class="hero-intro hero-wayfinding">
     <p>Флорист · коммерческая<br>и авторская флористика</p>
-    <p class="hero-status"><span class="dot"></span>Беру авторские заказы</p>
   </div>
 
   <div class="hero-name-wrap">
@@ -103,11 +104,9 @@
 <section class="work-room" id="work">
   <div class="work-grid">
     <div class="work-left">
-      <figure class="work-photo-wrap" data-reveal data-cursor="Смотреть" data-open="p23">
-        <img src="img/p23.webp" width="1200" height="1200" alt="Круглый букет из коралловых садовых роз" loading="lazy">
+      <figure class="work-photo-wrap" data-reveal data-cursor="Смотреть" data-open="p63">
+        <img src="img/p63.webp" width="1080" height="1440" alt="Букет с красными розами и жёлтыми хризантемами" loading="lazy">
       </figure>
-
-      <h2 class="work-statement mask" data-reveal><span>Собираю букеты, которые выглядят как <em>настроение</em>: нежные, дерзкие, воздушные</span></h2>
 
       <div class="emblems-grid" data-reveal aria-hidden="true">
         <div class="emblem-item">
@@ -170,87 +169,11 @@
 
     <div class="work-aside">
       <p>Более 2 лет работаю в коммерческой флористике. Создаю современные букеты, работаю с авторскими заказами. Постоянно развиваю насмотренность и профессиональные навыки.</p>
-      <p>Раскидистые и круглые букеты, композиции и корзины. Беру авторские заказы и собираю букеты по референсам.</p>
-
-      <dl class="stats" data-reveal>
-        <div class="stat"><dd><span data-count="2.5" data-dec="1">2,5</span>+</dd><dt>лет в коммерческой флористике</dt></div>
-        <div class="stat"><dd><span data-count="32">32</span></dd><dt>работы в портфолио</dt></div>
-      </dl>
+      <p>Чувствую цвет и фактуру, собираю букеты по сезону.</p>
 
       <div class="work-actions">
-        <a href="#picker" class="btn-burgundy">Подобрать букет</a>
-        <a href="#gallery" class="underline-link work-link">Смотреть работы</a>
+        <a href="#gallery" class="btn-burgundy">Смотреть работы</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ПОДБОР БУКЕТА -->
-<section class="picker-room dark" id="picker">
-  <h2 class="section-heading mask" data-reveal><span>Подберу ваш <em>букет</em></span></h2>
-  <p class="room-sub">Консультирую клиентов каждый день. Выберите формат, ответьте на пару вопросов — и я покажу, что бы вам понравилось.</p>
-
-  <div class="filter-grid" data-reveal>
-    <button type="button" class="filter-tile" data-cat="spread"><span class="filter-label">Раскидистые букеты</span></button>
-    <button type="button" class="filter-tile" data-cat="round"><span class="filter-label">Круглые букеты</span></button>
-    <button type="button" class="filter-tile" data-cat="comp"><span class="filter-label">Композиции</span></button>
-    <button type="button" class="filter-tile" data-cat="basket"><span class="filter-label">Корзины</span></button>
-  </div>
-  <button type="button" class="picker-any underline-link" id="pickerAny">Не знаю, какой формат — помогите выбрать</button>
-
-  <div class="picker-drawer" id="pickerDrawer" aria-live="polite">
-    <div class="picker-drawer-top">
-      <span class="picker-step-meta" id="pickerStepMeta"></span>
-      <span class="picker-drawer-actions">
-        <button type="button" class="underline-link" id="pickerBack" hidden>Назад</button>
-        <button type="button" class="underline-link" id="pickerClose">Закрыть</button>
-      </span>
-    </div>
-    <div class="picker-bar"><i id="pickerBar"></i></div>
-    <div id="pickerContent"></div>
-  </div>
-
-  <blockquote class="manifesto" id="manifesto">Каждый букет — под повод, бюджет и человека, которому он достанется.</blockquote>
-  <p class="manifesto-closing">32 работы в портфолио · 2,5+ лет в коммерческой флористике</p>
-
-  <div class="doodles-row" data-reveal aria-hidden="true">
-    <div class="doodle-item">
-      <svg viewBox="0 0 75 75" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M36 66 C34 50, 42 40, 39 28"/>
-        <path d="M27 14 C27 30, 51 30, 51 14 L44 21 L39 11 L34 21 Z"/>
-        <path d="M36 52 C24 48, 22 40, 28 38"/>
-        <path d="M38 46 C50 42, 52 34, 46 32"/>
-      </svg>
-    </div>
-    <div class="doodle-item">
-      <svg viewBox="0 0 75 75" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="34" cy="40" r="5"/>
-        <path d="M34 35 C28 18, 40 18, 34 35"/>
-        <path d="M39 38 C56 30, 56 44, 39 42"/>
-        <path d="M36 45 C46 60, 32 64, 32 45"/>
-        <path d="M29 42 C14 52, 12 36, 29 38"/>
-        <path d="M30 36 C18 22, 28 16, 33 35"/>
-        <path d="M58 14 L58 22 M54 18 L62 18"/>
-      </svg>
-    </div>
-    <div class="doodle-item">
-      <svg viewBox="0 0 75 75" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M32 66 C32 44, 52 44, 52 30 C52 18, 36 18, 36 30 C36 40, 48 44, 58 24"/>
-      </svg>
-    </div>
-    <div class="doodle-item">
-      <svg viewBox="0 0 75 75" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M38 66 L38 28"/>
-        <path d="M38 28 C24 24, 16 36, 20 46 C26 40, 32 34, 38 28"/>
-        <path d="M38 28 C52 24, 60 36, 56 46 C50 40, 44 34, 38 28"/>
-        <path d="M38 28 C30 14, 46 14, 38 28"/>
-      </svg>
-    </div>
-    <div class="doodle-item">
-      <svg viewBox="0 0 75 75" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M38 14 C48 14, 52 24, 45 30 C56 30, 60 42, 50 48 C54 58, 42 64, 36 55 C26 62, 16 54, 22 44 C14 38, 18 26, 29 28 C26 18, 32 14, 38 14 Z"/>
-        <path d="M34 38 C34 32, 42 32, 42 38 C42 42, 36 44, 36 38"/>
-      </svg>
     </div>
   </div>
 </section>
@@ -259,23 +182,22 @@
 <section class="gallery-room" id="gallery">
   <div class="gallery-head">
     <h2 class="section-heading section-heading--ink mask" data-reveal><span>Порт<em>фолио</em></span></h2>
-    <p class="gallery-filter" id="galleryFilter" hidden>Показаны: <span id="galleryStatus"></span> · <button type="button" class="underline-link" id="galleryReset">показать все</button></p>
   </div>
 
   <div class="gallery-grid" id="galleryRows">
     <div class="gallery-block" data-reveal>
-      <button type="button" class="gallery-card" data-id="p19" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p19.webp" width="960" height="960" loading="lazy" alt="Лёгкий букет с пионовидными розами и эустомой"></span></button>
-      <button type="button" class="gallery-card" data-id="p17" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p17.webp" width="960" height="960" loading="lazy" alt="Нежный розово-персиковый букет в белой упаковке"></span></button>
-      <button type="button" class="gallery-card" data-id="p12" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p12.webp" width="1200" height="1200" loading="lazy" alt="Букет с сиренью, ранункулюсами и розами"></span></button>
-      <button type="button" class="gallery-card" data-id="p21" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p21.webp" width="1200" height="1200" loading="lazy" alt="Букет из георгинов в крафт-бумаге"></span></button>
-      <button type="button" class="gallery-card" data-id="p20" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p20.webp" width="960" height="960" loading="lazy" alt="Контрастный букет с дельфиниумом и фритиллярией"></span></button>
+      <button type="button" class="gallery-card" data-id="p62" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p62.webp" width="1080" height="1440" style="object-position: 50% 48%" loading="lazy" alt="Букет с подсолнухами, георгинами и красными розами"></span></button>
+      <button type="button" class="gallery-card" data-id="p59" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p59.webp" width="1080" height="1440" style="object-position: 50% 60%" loading="lazy" alt="Букет с розовыми розами, георгинами и ромашкой"></span></button>
+      <button type="button" class="gallery-card" data-id="p01" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p01.webp" width="1080" height="1440" style="object-position: 50% 50%" loading="lazy" alt="Круглый букет в крафт-бумаге в розовых тонах"></span></button>
+      <button type="button" class="gallery-card" data-id="p50" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p50.webp" width="810" height="1440" style="object-position: 50% 40%" loading="lazy" alt="Букет с фиолетовым аллиумом и дельфиниумом в чёрной упаковке"></span></button>
+      <button type="button" class="gallery-card" data-id="p40" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p40.webp" width="1080" height="1440" style="object-position: 50% 60%" loading="lazy" alt="Осенний букет с красными розами и оранжевыми георгинами"></span></button>
     </div>
     <div class="gallery-block is-mirror" data-reveal>
-      <button type="button" class="gallery-card" data-id="p30" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p30.webp" width="960" height="960" loading="lazy" alt="Корзина с оранжевыми и розовыми цветами"></span></button>
-      <button type="button" class="gallery-card" data-id="p09" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p09.webp" width="672" height="672" loading="lazy" alt="Большая корзина с кремово-розовыми розами"></span></button>
-      <button type="button" class="gallery-card" data-id="p06" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p06.webp" width="672" height="673" loading="lazy" alt="Круглый букет с голубыми гортензиями и розами"></span></button>
-      <button type="button" class="gallery-card" data-id="p15" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p15.webp" width="960" height="960" loading="lazy" alt="Букет с оранжевыми розами и свисающим амарантом"></span></button>
-      <button type="button" class="gallery-card" data-id="p28" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p28.webp" width="960" height="960" loading="lazy" alt="Композиция с лилиями и гортензией"></span></button>
+      <button type="button" class="gallery-card" data-id="p61" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p61.webp" width="1080" height="1440" style="object-position: 50% 92%" loading="lazy" alt="Корзина с красными розами и антуриумами"></span></button>
+      <button type="button" class="gallery-card" data-id="p47" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p47.webp" width="1080" height="1440" style="object-position: 50% 85%" loading="lazy" alt="Новогодняя композиция с хвоей и красными ягодами"></span></button>
+      <button type="button" class="gallery-card" data-id="p56" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p56.webp" width="960" height="1280" style="object-position: 50% 45%" loading="lazy" alt="Плетёная корзина с оранжевыми георгинами"></span></button>
+      <button type="button" class="gallery-card" data-id="p37" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p37.webp" width="1080" height="1440" style="object-position: 50% 28%" loading="lazy" alt="Букет с розовыми и красными розами и тёмными ягодами"></span></button>
+      <button type="button" class="gallery-card" data-id="p45" data-cursor="Смотреть"><span class="gallery-card-frame"><img src="img/p45.webp" width="960" height="1280" style="object-position: 50% 60%" loading="lazy" alt="Белая корзина с ярко-розовыми цветами"></span></button>
     </div>
   </div>
 
@@ -332,35 +254,10 @@
   </div>
 </section>
 
-<!-- КВИЗ -->
-<section class="quiz-room" id="quiz">
-  <h2 class="quiz-title mask" data-reveal><span>Проверьте свои <em>знания</em></span></h2>
-
-  <button type="button" class="quiz-trigger" id="quizTrigger" aria-expanded="false" aria-controls="quizPanel" data-cursor="Начать">
-    <span class="quiz-photos">
-      <span class="quiz-photo"><img src="img/p27.webp" width="1200" height="1200" loading="lazy" alt="Букет с белыми пионами и розами"></span>
-      <span class="quiz-photo"><img src="img/p04.webp" width="672" height="673" loading="lazy" alt="Композиция из розовых пионов в белом кашпо"></span>
-      <span class="quiz-photo"><img src="img/p24.webp" width="1200" height="1200" loading="lazy" alt="Нежный букет с розами и маттиолой"></span>
-      <span class="quiz-photo"><img src="img/p31.webp" width="960" height="960" loading="lazy" alt="Коробка с нежными розами и эвкалиптом"></span>
-    </span>
-    <span class="quiz-prompt"><span class="btn-burgundy">Начать квиз</span><span class="quiz-note">5 вопросов о цветах — не самых очевидных</span></span>
-  </button>
-
-  <div class="quiz-panel" id="quizPanel" aria-live="polite">
-    <div class="quiz-q-meta">
-      <span id="quizStep">Вопрос 1 из 5</span>
-      <button type="button" id="quizClose" class="underline-link">Закрыть</button>
-    </div>
-    <div class="quiz-bar"><i id="quizBar"></i></div>
-    <div id="quizBody"></div>
-  </div>
-</section>
-
 </main>
 
 <!-- КОНТАКТЫ -->
 <footer class="site-footer dark" id="contacts">
-  <p class="footer-label">Расскажите о поводе — а цветы я подберу</p>
   <div class="footer-sig-wrap" data-reveal>
     <div class="footer-signature">Алиса Дмитриева</div>
   </div>
@@ -369,13 +266,14 @@
     <div class="footer-left">
       <div class="footer-contact-links">
         <a href="https://t.me/iamalllice" target="_blank" rel="noopener" class="footer-contact-link underline-link" data-cursor="Написать">Telegram @iamalllice</a>
+        <a href="https://www.instagram.com/_a_alisa/" target="_blank" rel="noopener" class="footer-contact-link underline-link">Instagram @_a_alisa</a>
+        <a href="mailto:work.lisa@mail.ru" class="footer-contact-link underline-link">work.lisa@mail.ru</a>
         <a href="tel:+79114728885" class="footer-contact-link underline-link" id="phoneLink" data-cursor="Позвонить">+7 911 472-88-85</a>
       </div>
       <button type="button" class="copy-phone underline-link" id="copyPhone">скопировать номер</button>
     </div>
     <div class="footer-right">
       <p>Букеты · корзины · композиции</p>
-      <p>Авторские заказы и букеты по референсам</p>
     </div>
   </div>
 
@@ -389,11 +287,9 @@
 <div class="menu dark" id="menu" aria-hidden="true">
   <nav class="menu-nav" aria-label="Навигация по сайту">
     <a href="#work" class="menu-link"><span>01</span>Подход</a>
-    <a href="#picker" class="menu-link"><span>02</span>Подбор букета</a>
-    <a href="#gallery" class="menu-link"><span>03</span>Портфолио</a>
-    <a href="#about" class="menu-link"><span>04</span>Обо мне</a>
-    <a href="#quiz" class="menu-link"><span>05</span>Цветочный квиз</a>
-    <a href="#contacts" class="menu-link"><span>06</span>Контакты</a>
+    <a href="#gallery" class="menu-link"><span>02</span>Портфолио</a>
+    <a href="#about" class="menu-link"><span>03</span>Обо мне</a>
+    <a href="#contacts" class="menu-link"><span>04</span>Контакты</a>
   </nav>
   <figure class="menu-photo"><img src="img/about-2.webp" width="1056" height="1056" loading="lazy" alt="Алиса держит корзину с цветами на голове"></figure>
   <p class="menu-foot"><a href="https://t.me/iamalllice" target="_blank" rel="noopener" class="underline-link">Telegram @iamalllice</a> · <a href="tel:+79114728885" class="underline-link">+7 911 472-88-85</a></p>
@@ -402,7 +298,7 @@
 <!-- Все работы -->
 <div class="archive" id="archive" role="dialog" aria-modal="true" aria-labelledby="archiveTitle" aria-hidden="true">
   <div class="archive-head">
-    <h2 class="archive-title" id="archiveTitle">Все <em>работы</em> <span id="archiveCount">32</span></h2>
+    <h2 class="archive-title" id="archiveTitle">Все <em>работы</em> <span id="archiveCount">55</span></h2>
     <div class="archive-filters" id="archiveFilters" role="tablist" aria-label="Фильтр работ"></div>
     <button type="button" class="underline-link archive-close" id="archiveClose">Закрыть</button>
   </div>
@@ -430,6 +326,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>
