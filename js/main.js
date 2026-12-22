@@ -249,6 +249,7 @@
     // …потом все записи
     progress.style.transform = `scaleX(${clamp(y / maxScroll, 0, 1)})`;
     root.classList.toggle('nav-light', !overDark);
+    root.classList.toggle('nav-backed', y > heroH - 30);
     if (tr.bottom > -vh && tr.top < vh * 2) timeline.style.setProperty('--p', reduce ? 1 : clamp((vh * 0.8 - tr.top) / tr.height, 0, 1).toFixed(3));
     if (reduce) return;
     if (cr.bottom > 0 && cr.top < vh) checkerTrack.style.transform = `translate3d(${(clamp((vh - cr.top) / (vh + cr.height), 0, 1) * 48).toFixed(2)}px, 0, 0)`;

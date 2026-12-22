@@ -144,6 +144,14 @@ html:not(.js) .loader { display: none; }
 .menu-btn.is-open .menu-btn-close { display: inline-block; }
 .nav-light .mark:not(.is-open), .nav-light .menu-btn:not(.is-open) { color: var(--ink); }
 .nav-light .mark .mark-core { fill: var(--caption-rose); }
+/* подложка в цвет раздела: не видна на пустом фоне, закрывает фото и текст под кнопкой; на первом экране её нет */
+.mark::before, .menu-btn::before {
+  content: ''; position: absolute; inset: 4px 0; z-index: -1;
+  background: var(--burgundy); opacity: 0; transition: background-color 300ms ease, opacity 300ms ease;
+}
+.mark::before { inset: 4px; }
+.nav-light .mark::before, .nav-light .menu-btn::before { background: var(--cream); }
+.nav-backed .mark:not(.is-open)::before, .nav-backed .menu-btn:not(.is-open)::before { opacity: 1; }
 .js .mark, .js .menu-btn { opacity: 0; }
 .js.is-ready .mark, .js.is-ready .menu-btn { opacity: 1; }
 
