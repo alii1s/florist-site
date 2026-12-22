@@ -16,7 +16,7 @@
 <meta property="og:title" content="Алиса Дмитриева — флорист">
 <meta property="og:description" content="Современные букеты, корзины и композиции. Портфолио, опыт и контакты.">
 <meta property="og:url" content="https://mitrice.ru/">
-<meta property="og:image" content="https://mitrice.ru/img/og-alisa.jpg">
+<meta property="og:image" content="https://mitrice.ru/img/og-alisa-2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <script type="application/ld+json">
@@ -26,7 +26,7 @@
   "name": "Алиса Дмитриева",
   "jobTitle": "Флорист",
   "url": "https://mitrice.ru/",
-  "image": "https://mitrice.ru/img/alisa-main.webp",
+  "image": "https://mitrice.ru/img/alisa-hero.webp",
   "telephone": "+79114728885",
   "email": "work.lisa@mail.ru",
   "sameAs": ["https://t.me/iamalllice", "https://www.instagram.com/_a_alisa/"],
@@ -36,9 +36,10 @@
 
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="fonts/CormorantGaramond-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/alisa-main.webp" imagesrcset="img/alisa-main-m.webp 1080w, img/alisa-main.webp 2000w" imagesizes="max(100vw, 70vh)">
-<link rel="stylesheet" href="css/fonts.css?v=6">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="preload" as="image" href="img/alisa-hero-m.webp" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="img/alisa-hero.webp" imagesrcset="img/alisa-hero-s.webp 1600w, img/alisa-hero.webp 2600w" imagesizes="max(100vw, 134vh)" media="not all and (max-aspect-ratio: 4/5)">
+<link rel="stylesheet" href="css/fonts.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -80,9 +81,12 @@
 <!-- HERO -->
 <header class="hero dark" id="top">
   <div class="hero-bg">
-    <img src="img/alisa-main.webp" srcset="img/alisa-main-m.webp 1080w, img/alisa-main.webp 2000w" sizes="max(100vw, 70vh)"
-         width="2000" height="2667" id="heroImg" fetchpriority="high"
-         alt="Алиса Дмитриева с большим букетом из бордовых хризантем и белой эустомы">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="img/alisa-hero-m.webp" width="1500" height="2000">
+      <img src="img/alisa-hero.webp" srcset="img/alisa-hero-s.webp 1600w, img/alisa-hero.webp 2600w" sizes="max(100vw, 134vh)"
+           width="2600" height="1950" id="heroImg" fetchpriority="high"
+           alt="Алиса Дмитриева с большим букетом из бордовых хризантем и белой эустомы">
+    </picture>
     <div class="hero-scrim"></div>
   </div>
 
@@ -225,7 +229,7 @@
         </div>
       </div>
 
-      <figure class="about-photo" id="aboutParallax"><img src="img/about-1.webp" width="672" height="960" loading="lazy" alt="Алиса с воздушным сиреневым букетом из гортензий"></figure>
+      <figure class="about-photo" id="aboutParallax"><img src="img/about-alisa.webp" width="1400" height="2000" loading="lazy" alt="Алиса на улице с осенним букетом из пионовидных роз и красных хризантем"></figure>
 
       <div class="about-meta-col">
         <div>
@@ -323,6 +327,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/main.js?v=6"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>

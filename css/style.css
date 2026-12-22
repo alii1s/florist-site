@@ -157,7 +157,7 @@ html:not(.js) .loader { display: none; }
 }
 .hero-bg { position: absolute; inset: 0; overflow: hidden; background: var(--burgundy); }
 .hero-bg img {
-  object-position: center 34%;
+  object-position: center 12%;
   transform: scale(1.08) translateY(var(--py, 0px));
   transition: transform 1600ms var(--ease);
   background: var(--burgundy);
@@ -166,7 +166,7 @@ html:not(.js) .loader { display: none; }
 .hero.is-loaded.is-settled .hero-bg img { transition: none; }
 .hero-scrim {
   position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(20, 4, 7, 0.5) 0%, rgba(20, 4, 7, 0.12) 38%, rgba(20, 4, 7, 0.2) 62%, rgba(40, 6, 12, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(20, 4, 7, 0.36) 0%, rgba(20, 4, 7, 0.04) 38%, rgba(20, 4, 7, 0.12) 62%, rgba(40, 6, 12, 0.78) 100%);
 }
 .hero-wayfinding { opacity: 0; transition: opacity 600ms ease 700ms; }
 .hero.is-loaded .hero-wayfinding { opacity: 1; }
@@ -478,7 +478,7 @@ html:not(.js) .loader { display: none; }
   .mark { left: 8px; } .menu-btn { right: 8px; }
 
   .hero { height: clamp(540px, 92svh, 760px); }
-  .hero-bg img { object-position: 58% 30%; }
+  .hero-bg img { object-position: 94% 0; }
   .hero-intro { top: 64px; left: 20px; right: auto; text-align: left; width: auto; max-width: calc(100% - 40px); font-size: 26px; line-height: 27px; }
   .hero-name { flex-direction: column; align-items: center; }
   .hn-first { font-size: clamp(104px, 31vw, 190px); }
@@ -522,6 +522,18 @@ html:not(.js) .loader { display: none; }
 /* ============================================================
    Без анимации — по настройке системы
    ============================================================ */
+/* вертикальный экран: подпись слева, на свободной стене, а не на лице */
+@media screen and (max-aspect-ratio: 1/1) {
+  .hero-intro { left: var(--margin); right: auto; text-align: left; }
+}
+/* небольшой ноутбук: подпись узкой колонкой, чтобы не задевала цветок в волосах */
+@media screen and (min-width: 701px) and (max-width: 1400px) and (min-aspect-ratio: 1/1) {
+  .hero-intro { width: 200px; }
+}
+@media screen and (max-width: 700px) and (max-aspect-ratio: 4/5) {
+  .hero-intro { width: 145px; font-size: 24px; line-height: 25px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; }
