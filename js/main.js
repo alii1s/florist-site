@@ -8,27 +8,25 @@
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const TG = 'https://t.me/iamalllice';
   const PHONE = '+7 911 472-88-85';
-  const tgLink = (text) => `${TG}?text=${encodeURIComponent(text)}`;
 
   /* ============================================================
      Работы
      ============================================================ */
   const CATS = { spread: 'Раскидистые букеты', round: 'Круглые букеты', comp: 'Композиции', basket: 'Корзины', wreath: 'Венки' };
   const RAW = {
-    p01: ['round', 'Круглый букет в крафт-бумаге в розовых тонах'],
-    p04: ['comp', 'Композиция из розовых пионов в белом кашпо'],
-    p08: ['basket', 'Корзина с розовыми тюльпанами'],
+    p64: ['round', 'Круглый букет в крафт-бумаге в розовых тонах'],
+    p65: ['comp', 'Композиция из розовых пионов в белом кашпо'],
+    p66: ['basket', 'Корзина с розовыми тюльпанами'],
     p12: ['spread', 'Букет с сиренью, ранункулюсами и розами'],
     p13: ['spread', 'Весенний букет в жёлто-сиреневых тонах'],
     p14: ['spread', 'Нежный букет с тюльпанами в белой упаковке'],
     p15: ['spread', 'Букет с оранжевыми розами и свисающим амарантом'],
     p16: ['spread', 'Букет из кремовых роз и гербер в тёплых тонах'],
-    p17: ['spread', 'Нежный розово-персиковый букет в белой упаковке'],
+    p67: ['spread', 'Нежный розово-персиковый букет в белой упаковке'],
     p18: ['round', 'Букет из ранункулюсов в розовой и чёрной упаковке'],
     p19: ['spread', 'Лёгкий букет с пионовидными розами и эустомой'],
-    p20: ['spread', 'Контрастный букет с дельфиниумом и фритиллярией'],
+    p68: ['spread', 'Контрастный букет с дельфиниумом и фритиллярией'],
     p21: ['round', 'Букет из георгинов в крафт-бумаге'],
     p22: ['round', 'Плотный букет из оранжевых кустовых хризантем'],
     p23: ['round', 'Круглый букет из коралловых садовых роз'],
@@ -73,10 +71,10 @@
     p62: ['round', 'Букет с подсолнухами, георгинами и красными розами'],
     p63: ['spread', 'Букет с красными розами и жёлтыми хризантемами']
   };
-  const ORDER = ['p62', 'p37', 'p56', 'p59', 'p47', 'p23', 'p50', 'p01', 'p61', 'p12', 'p40', 'p45', 'p21', 'p60', 'p49', 'p04',
-    'p43', 'p17', 'p63', 'p19', 'p57', 'p27', 'p36', 'p33', 'p51', 'p46', 'p20', 'p31', 'p38', 'p54', 'p15', 'p08',
-    'p41', 'p24', 'p52', 'p39', 'p22', 'p58', 'p29', 'p44', 'p30', 'p18', 'p35', 'p25', 'p13', 'p55', 'p28', 'p48',
-    'p16', 'p34', 'p42', 'p14', 'p53', 'p32', 'p26'];
+  const ORDER = ['p62', 'p37', 'p56', 'p59', 'p23', 'p64', 'p61', 'p12', 'p40', 'p45', 'p21', 'p60', 'p65', 'p43', 'p67', 'p57',
+    'p27', 'p33', 'p51', 'p46', 'p68', 'p31', 'p38', 'p54', 'p15', 'p66', 'p41', 'p24', 'p39', 'p22', 'p29', 'p44',
+    'p30', 'p18', 'p35', 'p25', 'p13', 'p55', 'p48', 'p16', 'p34', 'p42', 'p14', 'p53', 'p32', 'p26', 'p52', 'p47',
+    'p50', 'p36', 'p28', 'p63', 'p58', 'p49', 'p19'];
   const WORKS = ORDER.map((id) => {
     const [cat, alt] = RAW[id];
     return { id, cat, alt, src: `img/${id}.webp` };
@@ -285,7 +283,7 @@
   mark.addEventListener('click', () => setMenu(false));
 
   /* ---- лайтбокс ---- */
-  const lb = $('#lightbox'), lbImg = $('#lbImg'), lbCount = $('#lbCount'), lbTg = $('#lbTg');
+  const lb = $('#lightbox'), lbImg = $('#lbImg'), lbCount = $('#lbCount');
   let lbList = [], lbIdx = 0;
   function lbRender(i, instant) {
     lbIdx = (i + lbList.length) % lbList.length;
@@ -293,7 +291,6 @@
     const apply = () => {
       lbImg.src = w.src; lbImg.alt = w.alt;
       lbCount.textContent = lbList.length > 1 ? `${String(lbIdx + 1).padStart(2, '0')} / ${String(lbList.length).padStart(2, '0')}` : '';
-      lbTg.href = tgLink(`Здравствуйте, Алиса! Хочу заказать такое: «${w.alt}».`);
       requestAnimationFrame(() => lbImg.classList.remove('is-swapping'));
     };
     if (instant || reduce) { apply(); return; }
@@ -335,7 +332,7 @@
   let archiveCat = 'all', built = false;
   // пропорции для плитки архива: обычное фото 3:4, здесь — исключения
   const SQUARE = 'p12 p13 p14 p15 p16 p18 p19 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34'.split(' ');
-  const SHAPE = { p04: [1154, 1280], p50: [810, 1440] };
+  const SHAPE = { p65: [1154, 1280], p50: [810, 1440] };
   const shape = (id) => SHAPE[id] || (SQUARE.includes(id) ? [600, 600] : [600, 800]);
   function buildArchive() {
     if (built) return;
